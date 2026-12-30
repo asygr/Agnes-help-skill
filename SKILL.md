@@ -1,6 +1,6 @@
 ---
 name: agnes-ai-support
-version: "1.3.19"
+version: "1.3.20"
 description: |
   Agnes AI API 接入支持与问题排查 Skill。帮助新用户完成 Agnes AI API 的接入配置，
   诊断和解决接入过程中遇到的认证、参数、响应、图像生成、视频生成等各类问题。
@@ -14,9 +14,9 @@ description: |
 
 # Agnes AI API 接入支持与问题排查
 
-> **Skill 版本：** v1.3.19
+> **Skill 版本：** v1.3.20
 > **适用工具：** OpenClaw / Claude Code / Claude Desktop / Hermes / Codex / WorkBuddy / Cherry Studio / Opencode / Kimi Work
-> **更新日期：** 2026-12-12
+> **更新日期：** 2026-12-30
 > **官方 Bug 反馈：** https://github.com/AgnesAI-Labs/Agnes-AI/issues
 > **官方进度看板：** https://github.com/users/AgnesAI-Labs/projects/1
 > **官方 Bug 反馈：** https://github.com/AgnesAI-Labs/Agnes-AI/issues
@@ -272,9 +272,18 @@ Agent：（参考 Skill 视频排查指南 → 检查 video_id vs task_id → �
 
 ---
 
-## 0. 重要公告（最新：2026-12-12）
+## 0. 重要公告（最新：2026-12-30）
 
-> 最新公告见下方「🧩 Agnes Harness API（AGH）已开放」。以下为此前上线公告与闲时优惠、限时取消 5 小时窗口、视频理解、模型上线与历史公告，仅作留存。
+> 最新公告见下方「🚀 Agent Plan 文本 RPM 提升至 120/200/400/1000」。以下为此前 AGH 开放、分辨率订正、闲时优惠、限时取消 5 小时窗口、视频理解、模型上线与历史公告，仅作留存。
+
+### 🚀 Agent Plan 文本 RPM 提升至 120 / 200 / 400 / 1000（2026-12-30 巡检发现）
+
+> **官方订阅计划页现行口径**：国际站 [订阅计划页](https://www.agnes-ai.com/zh-Hans/docs/tokenplan) 与国内站 [订阅计划页](https://www.agnes-ai.cn/zh-Hans/docs/tokenplan) 的「套餐与价格」四档月付 / 年付卡片及「Agent Plan RPM」表均已将**文本模型 RPM** 由此前的 `Lite 60 / Plus 100 / Pro 200 / Max 500` 提升为 **`Lite 120 / Plus 200 / Pro 400 / Max 1000`**（约翻倍），两站 live 一致（2026-12-30 交叉核对）。
+>
+> - **不变项**：套餐价格（$2.99 / $14.99 / $29.99 / $75 月付，年付付 10 个月）、套餐 Credits（20K / 100K / 240K / 600K）、图片 RPM（1K 60/80/100/150、2K 40/60/80/100、3K/4K 1/1/2/2）、视频 RPM（2/2/3/5）、模型折扣、5 小时窗口限额限时取消与扣款顺序、加购积分包、6,600 Credits = $1 换算基准、Token Plan 与免费/企业 RPM 动态调整均无变化
+> - **其余不变**：模型集合、USD / ¥ 价格、`agnes-3.0-pro` 闲时七折（至 2026-12-31 23:59:59 UTC+8）、`agnes-2.5-flash` 已下线、`agnes-video-3.0-preview` 仅 1080P、AGH 计费与实名认证均无变化
+>
+> 注：来源页与核对日期：国际站订阅计划页 / 国内站订阅计划页，2026-12-30。三文件已更新并递增版本至 v1.3.20。
 
 ### 🧩 Agnes Harness API（AGH）已开放：托管智能体 + 云端沙箱独立计费（2026-12-12 巡检发现）
 
@@ -432,7 +441,7 @@ Agent：（参考 Skill 视频排查指南 → 检查 video_id vs task_id → �
 > **订阅体系重大调整：** 官方新增 **Agent Plan**（Lite / Plus / Pro / Max，文本/图片/视频共用 Credits 计费）作为**当前主推订阅**；原有 **Token Plan 降级为「老用户保留」**（现有用户权益不变，暂不重新开放购买）。
 >
 > **要点：**
-> - **Agent Plan 套餐（月付 / 年付·付 10 个月）**：Lite $2.99/月（$29.90/年）、Plus $14.99/月（$149.90/年）、Pro $29.99/月（$299.90/年，推荐）、Max $75/月（$750/年）；全模态共享 Credits（20K / 100K / 240K / 600K 每月），文本 RPM 60 / 100 / 200 / 500，按套餐享模型折扣；**可加购永久有效的 Credits 积分包**（Mini 20K $2.99 / Standard 100K $14.99 / Premium 240K $34.99 / Ultimate 600K $85.99，不受 5 小时窗口约束）；各套餐图片 RPM（1K/2K/3K/4K）为 Lite 60/40/1/1、Plus 80/60/1/1、Pro 100/80/2/2、Max 150/100/2/2，视频 RPM 为 Lite 2 / Plus 2 / Pro 3 / Max 5（详见 API 文档 10.7）
+> - **Agent Plan 套餐（月付 / 年付·付 10 个月）**：Lite $2.99/月（$29.90/年）、Plus $14.99/月（$149.90/年）、Pro $29.99/月（$299.90/年，推荐）、Max $75/月（$750/年）；全模态共享 Credits（20K / 100K / 240K / 600K 每月），文本 RPM 120 / 200 / 400 / 1000（2026-12-30 由 60/100/200/500 提升），按套餐享模型折扣；**可加购永久有效的 Credits 积分包**（Mini 20K $2.99 / Standard 100K $14.99 / Premium 240K $34.99 / Ultimate 600K $85.99，不受 5 小时窗口约束）；各套餐图片 RPM（1K/2K/3K/4K）为 Lite 60/40/1/1、Plus 80/60/1/1、Pro 100/80/2/2、Max 150/100/2/2，视频 RPM 为 Lite 2 / Plus 2 / Pro 3 / Max 5（详见 API 文档 10.7）
 > - **模型折扣（限时，1.0=原价；括号外为基础会员折扣、括号内为限时促销折扣）**：文本 Flash Lite 1.0（限时0.8）/ Plus 0.9（限时0.7）/ Pro 0.8（限时0.6）/ Max 0.7（限时0.5）；图片 Lite 1.0（限时0.8）/ Plus 0.98（限时0.7）/ Pro 0.95（限时0.6）/ Max 0.9（限时0.5）；视频 Lite 1.0（限时0.8）/ Plus 1.0（限时0.8）/ Pro 0.98（限时0.7）/ Max 0.95（限时0.7）；文本 Pro 模型 Lite 1.0 / Plus 0.95 / Pro 0.9 / Max 0.85（折扣以控制台为准）
 > - **换算基准：6,600 Credits = $1**；套餐 Credits 按模型刊例价折算后再乘当前套餐折扣系数，不使用体验价、不参与模型限时免费
 > - **⏸️ 5 小时窗口限额限时取消（2026-11-30 官方现行口径）**：活动期间按套餐剩余 Credits 使用，**不受原 5 小时窗口额度限制**，恢复时间以公告为准；不增加套餐 Credits 总量、不补回已消耗额度，套餐有效期 / 模型折扣 / RPM 仍生效，不影响 Token Plan 配额规则。扣款顺序：① 套餐剩余 Credits → ② 加购积分包 → ③ 余额不足时补充额度（详见 API 文档 10.7）
@@ -641,7 +650,7 @@ curl https://apihub.agnes-ai.com/v1/chat/completions \
 **401 Unauthorized**
 1. 检查 Header 格式：`Authorization: Bearer YOUR_KEY`（Bearer 后有空格）
 2. 确认 Key 未过期/被删除（控制台 Settings → API Keys 查看）
-3. 确认账户有余额（注册送 $0.1；**目前所有 Flash 模型（文本/图像/视频）对 default/默认用户均免费**，但 RPM 限制：免费/默认与企业用户的 RPM 为**动态调整**（以控制台为准，2026-09-23 起整体收紧、未实名国内站账号进一步降低）；Token Plan 文本 1000、图片 1K:100/2K:80/3K-4K:1、视频 5；Agent Plan 各套餐文本 RPM 60/100/200/500；仅 Pro 推理系列与 `agnes-video-2.5` 为付费模型）
+3. 确认账户有余额（注册送 $0.1；**目前所有 Flash 模型（文本/图像/视频）对 default/默认用户均免费**，但 RPM 限制：免费/默认与企业用户的 RPM 为**动态调整**（以控制台为准，2026-09-23 起整体收紧、未实名国内站账号进一步降低）；Token Plan 文本 1000、图片 1K:100/2K:80/3K-4K:1、视频 5；Agent Plan 各套餐文本 RPM 120/200/400/1000；仅 Pro 推理系列与 `agnes-video-2.5` 为付费模型）
 4. 检查 Key 是否有多余空格或换行符
 5. 用 curl 直接测试，排除 SDK/框架问题
 
@@ -1025,7 +1034,7 @@ curl https://apihub.agnes-ai.com/v1/chat/completions \
 | 400 | 请求无效 | 参数错误、JSON 格式、必填缺失、尺寸不是16/64倍数 | 检查格式、参数类型、必填字段、尺寸限制 |
 | 401 | 未授权 | API Key 错误/过期 | 检查 Authorization 头，确认 Key 有效 |
 | 404 | 不存在 | 视频/任务 ID 错误 | 确认 ID 正确 |
-| 429 | 速率限制 | 请求频率超过账户当前 RPM 限额（免费/默认与企业 RPM **动态调整**，以控制台为准；Token Plan 文本 1000、图片 1K:100/2K:80/3K-4K:1、视频 5；Agent Plan 文本 60/100/200/500）；或订阅配额（Token Plan / Agent Plan Credits）耗尽 | 降低频率，视频需排队等待，实现退避重试；Agent Plan 注意 Credits 余额（5 小时窗口限额限时取消中，恢复时间以公告为准） |
+| 429 | 速率限制 | 请求频率超过账户当前 RPM 限额（免费/默认与企业 RPM **动态调整**，以控制台为准；Token Plan 文本 1000、图片 1K:100/2K:80/3K-4K:1、视频 5；Agent Plan 文本 120/200/400/1000）；或订阅配额（Token Plan / Agent Plan Credits）耗尽 | 降低频率，视频需排队等待，实现退避重试；Agent Plan 注意 Credits 余额（5 小时窗口限额限时取消中，恢复时间以公告为准） |
 | 500 | 服务器错误 | 服务端异常、参数异常（尺寸限制） | 检查参数是否符合尺寸限制，稍后重试 |
 | 502 | 网关错误 | 本地网络环境问题 | 检查网络、修改 DNS、必要时让 AI 帮忙检查 |
 | 503 | 服务繁忙 | 负载高或维护、CC 平台配置问题 | 指数退避重试，检查模型名称/路由/兜底模型 |
