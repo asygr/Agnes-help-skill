@@ -1,6 +1,6 @@
 ---
 name: agnes-ai-support
-version: "1.3.20"
+version: "1.3.21"
 description: |
   Agnes AI API 接入支持与问题排查 Skill。帮助新用户完成 Agnes AI API 的接入配置，
   诊断和解决接入过程中遇到的认证、参数、响应、图像生成、视频生成等各类问题。
@@ -14,9 +14,9 @@ description: |
 
 # Agnes AI API 接入支持与问题排查
 
-> **Skill 版本：** v1.3.20
+> **Skill 版本：** v1.3.21
 > **适用工具：** OpenClaw / Claude Code / Claude Desktop / Hermes / Codex / WorkBuddy / Cherry Studio / Opencode / Kimi Work
-> **更新日期：** 2026-12-30
+> **更新日期：** 2026-12-31
 > **官方 Bug 反馈：** https://github.com/AgnesAI-Labs/Agnes-AI/issues
 > **官方进度看板：** https://github.com/users/AgnesAI-Labs/projects/1
 > **官方 Bug 反馈：** https://github.com/AgnesAI-Labs/Agnes-AI/issues
@@ -272,16 +272,28 @@ Agent：（参考 Skill 视频排查指南 → 检查 video_id vs task_id → �
 
 ---
 
-## 0. 重要公告（最新：2026-12-30）
+## 0. 重要公告（最新：2026-12-31）
 
-> 最新公告见下方「🚀 Agent Plan 文本 RPM 提升至 120/200/400/1000」。以下为此前 AGH 开放、分辨率订正、闲时优惠、限时取消 5 小时窗口、视频理解、模型上线与历史公告，仅作留存。
+> 最新公告见下方「🆕 Agnes 3.1 Flash / 3.1 Pro 灰度上线 + 3.0 Pro 闲时七折延长至 2027-01-31」。以下为 RPM 提升、AGH 开放、分辨率订正、闲时优惠、限时取消 5 小时窗口、视频理解、模型上线与历史公告，仅作留存。
+
+### 🆕 Agnes 3.1 Flash / 3.1 Pro 灰度上线 + agnes-3.0-pro 闲时七折延长至 2027-01-31（2026-12-31 巡检发现）
+
+> **官方定价页与新增独立文档页**：国际站 [定价页](https://www.agnes-ai.com/zh-Hans/docs/pricing)、[Agnes 3.1 Flash](https://www.agnes-ai.com/zh-Hans/docs/agnes-31-flash)、[Agnes 3.1 Pro](https://www.agnes-ai.com/zh-Hans/docs/agnes-31-pro) 及 [订阅计划页](https://www.agnes-ai.com/zh-Hans/docs/tokenplan) 新增两款 3.1 文本模型，国内站 [定价页](https://www.agnes-ai.cn/zh-Hans/docs/pricing) / [3.1 Flash](https://www.agnes-ai.cn/zh-Hans/docs/agnes-31-flash) / [3.1 Pro](https://www.agnes-ai.cn/zh-Hans/docs/agnes-31-pro) 同步公布人民币刊例价（2026-12-31 两站 live 一致）。两款状态均为 **「灰度上线」**：面向符合条件的账户逐步开放，调用前须在 Platform 控制台或用已授权 Key 查询 `GET /v1/models` 确认可用性；模型可用性与速率限制以账户为准。
+>
+> - **`agnes-3.1-flash`（高效率 Agent 模型）**：面向高频工具调用、代码生成、长上下文与**长程 3D 编程**（可结合 AGH 迭代 Three.js / Blender Python 等场景代码，模型原生输出文本、代码与工具调用，不直接输出二进制 3D 文件）。上下文 **1M Token（1,048,576）**、最大输出 **65,536 Token**；三端点（Chat Completions / Responses / Messages），输入模态**文本、图像、视频画面**（`video_url` MP4 Base64 Data URI），输出文本；支持 Thinking 与工具调用；Reasoning Effort **`none` / `low` / `high` / `xhigh`**。刊例价（每百万 Token，国际站）：输入缓存命中 **`$0.0025`**（普通输入单价的 5%）、普通输入 **`$0.05`**、输出 **`$0.20`**；**符合条件的默认用户三项天使用户体验价均为 `$0`**（国内站刊例价 ¥0.015 / ¥0.30 / ¥1.20，体验价均 ¥0）
+> - **`agnes-3.1-pro`（复杂任务 Agent 模型）**：面向复杂智能体任务、专业办公、科学推理与高难度长程 3D 编程。上下文 **1M Token（1,000,000）**、最大输出 **65,536 Token**；三端点同上，输入模态**文本、图像、视频画面**，输出文本；支持 Thinking 与工具调用；Reasoning Effort **`low` / `medium` / `xhigh`**。刊例价（每百万 Token，国际站）：输入缓存命中 **`$0.003`**（普通输入单价的 2%）、普通输入 **`$0.15`**、输出 **`$0.60`**；**不提供免费天使用户体验价**（体验价列同刊例价；国内站 ¥0.02 / ¥1.00 / ¥4.00）
+> - **计费口径**：仅标注为 0 的计费项免费，天使用户体验价 / 限时免费仅用于默认用户（`default`），Agent Plan 用户按模型刊例价折算 Credits 并适用对应套餐模型折扣，不使用体验价也不参与限时免费；缓存命中仅对服务端确认命中的输入 Token 生效
+> - **`agnes-3.0-pro` 闲时七折延长**：官方国际站 + 国内站定价页与订阅计划页的「Agnes 3.0 Pro 闲时优惠」有效期由原 **2026-12-31 23:59:59** 延长至 **2027-01-31 23:59:59（UTC+8）**；优惠时段（工作日 21:00～次日 09:00 + 周末全天）、系数 0.7、闲时单价（`$0.07` / `$0.007` / `$0.21`，国内站 ¥0.49 / ¥0.049 / ¥1.40）与 Agent Plan 叠加规则均不变，后续是否延期以通知为准
+> - **其余不变**：模型集合除新增 3.1 两款外无变化，既有 USD / ¥ 价格、Agent Plan 文本 RPM 120/200/400/1000、套餐价格与 Credits、图片与视频 RPM、模型折扣表、5 小时窗口限时取消与扣款顺序、积分包、6,600 Credits = $1、Token Plan 老用户保留、免费/企业 RPM 动态调整、`agnes-2.5-flash` 已下线、`agnes-video-3.0-preview` 仅 1080P、AGH 计费与实名认证均无变化
+>
+> 注：来源页与核对日期：国际站定价页 / agnes-31-flash / agnes-31-pro / tokenplan + 国内站定价页 / agnes-31-flash / agnes-31-pro，2026-12-31。三文件已更新并递增版本至 v1.3.21。
 
 ### 🚀 Agent Plan 文本 RPM 提升至 120 / 200 / 400 / 1000（2026-12-30 巡检发现）
 
 > **官方订阅计划页现行口径**：国际站 [订阅计划页](https://www.agnes-ai.com/zh-Hans/docs/tokenplan) 与国内站 [订阅计划页](https://www.agnes-ai.cn/zh-Hans/docs/tokenplan) 的「套餐与价格」四档月付 / 年付卡片及「Agent Plan RPM」表均已将**文本模型 RPM** 由此前的 `Lite 60 / Plus 100 / Pro 200 / Max 500` 提升为 **`Lite 120 / Plus 200 / Pro 400 / Max 1000`**（约翻倍），两站 live 一致（2026-12-30 交叉核对）。
 >
 > - **不变项**：套餐价格（$2.99 / $14.99 / $29.99 / $75 月付，年付付 10 个月）、套餐 Credits（20K / 100K / 240K / 600K）、图片 RPM（1K 60/80/100/150、2K 40/60/80/100、3K/4K 1/1/2/2）、视频 RPM（2/2/3/5）、模型折扣、5 小时窗口限额限时取消与扣款顺序、加购积分包、6,600 Credits = $1 换算基准、Token Plan 与免费/企业 RPM 动态调整均无变化
-> - **其余不变**：模型集合、USD / ¥ 价格、`agnes-3.0-pro` 闲时七折（至 2026-12-31 23:59:59 UTC+8）、`agnes-2.5-flash` 已下线、`agnes-video-3.0-preview` 仅 1080P、AGH 计费与实名认证均无变化
+> - **其余不变**：模型集合、USD / ¥ 价格、`agnes-3.0-pro` 闲时七折（当时至 2026-12-31 23:59:59 UTC+8，已于 2026-12-31 延长至 2027-01-31，见上方最新公告）、`agnes-2.5-flash` 已下线、`agnes-video-3.0-preview` 仅 1080P、AGH 计费与实名认证均无变化
 >
 > 注：来源页与核对日期：国际站订阅计划页 / 国内站订阅计划页，2026-12-30。三文件已更新并递增版本至 v1.3.20。
 
@@ -329,7 +341,7 @@ Agent：（参考 Skill 视频排查指南 → 检查 video_id vs task_id → �
 >
 > **新增 `agnes-3.0-pro` 闲时优惠（限时七折）**：来源为官方[国际站定价页](https://www.agnes-ai.com/zh-Hans/docs/pricing)、[国际站 3.0 Pro 文档](https://www.agnes-ai.com/zh-Hans/docs/agnes-30-pro)、[国际站订阅计划页](https://www.agnes-ai.com/zh-Hans/docs/tokenplan)及国内站对应页面（2026-12-03 核对；国内站为人民币计价）。
 >
-> - **有效期**：2026-12-03 起生效，至 **2026-12-31 23:59:59** 结束；后续是否延期以通知为准
+> - **有效期**：2026-12-03 起生效，原至 2026-12-31 23:59:59；**2026-12-31 官方已延长至 2027-01-31 23:59:59（UTC+8）**，后续是否延期以通知为准
 > - **时区**：统一按 **UTC+8（北京／新加坡时间）**，不随访问地区改变
 > - **优惠时段**：周一至周五每日 **21:00 至次日 09:00**，周六、周日全天；21:00 起享优惠，09:00 起恢复常规计费（周末除外）；跨日时段仍受活动截止限制
 > - **闲时单价（国际站，每百万 Token）**：输入缓存未命中 `$0.07`、输入缓存命中 `$0.007`、输出 `$0.21`（均为刊例价 ×0.7；国内站分别为 ¥0.49 / ¥0.049 / ¥1.40）
@@ -534,6 +546,8 @@ Agent：（参考 Skill 视频排查指南 → 检查 video_id vs task_id → �
 | 模型 | 类型 | 免费状态 |
 |------|------|----------|
 | `agnes-3.0-flash` | 文本（Agent） | ✅ 免费（输入缓存/输入/输出 均 $0，刊例价 $0.005/$0.05/$0.15） |
+| `agnes-3.1-flash` | 文本（Agent · 灰度上线） | ✅ 符合条件的 default 用户三项体验价均 $0（刊例价 $0.0025/$0.05/$0.20）；调用前查 `GET /v1/models` |
+| `agnes-3.1-pro` | 文本（复杂 Agent · 灰度上线） | 💰 付费（$0.003/$0.15/$0.60，不提供免费体验价）；调用前查 `GET /v1/models` |
 | `agnes-2.0-flash` | 文本 | ✅ 免费（输入/输出 Token 均 $0） |
 | `agnes-2.5-flash` | 文本 | ⛔ **已下线**（2026-12-03 live：定价页已移除、文档页跳转至 3.0 Flash）；原 default 用户免费，请迁至 `agnes-3.0-flash` |
 | `agnes-image-2.0-flash` | 图像 | ✅ 免费（1K/2K/3K/4K 全档位 $0，参考图 $0） |
@@ -550,7 +564,8 @@ Agent：（参考 Skill 视频排查指南 → 检查 video_id vs task_id → �
 > 状态更新（2026-12-10）：官方国际站 + 国内站定价页 / 独立文档页的 `agnes-video-3.0-preview` 分辨率口径由三档订正为**仅 `1080P` 单档**（`size` 仅 `"1080P"`），价格 $0.08/秒（¥0.50/秒）与接口不变；详见第 0 章最新公告
 > 状态更新（2026-12-08）：`agnes-video-3.0-preview`（Agnes Video 3.0 Preview）由「待上线」改为**已在国际站上线**（优先 Agent Plan 体验），公布刊例价 $0.08/秒（国内站 ¥0.50/秒）、接口 `POST /v1/videos` 与查询 `GET /agnesapi?video_id=...&model_name=agnes-video-3.0-preview`（详见第 0 章与第 4 章）
 > 状态更新（2026-12-07）：官方定价页与独立文档页新增 `agnes-video-30-preview`（Agnes Video 3.0 Preview）预告：待上线、仅文生视频、刊例价与接口参数待公布，暂不可调用（该状态已于 2026-12-08 更新）
-> 状态更新（2026-12-03）：`agnes-2.5-flash` 已从官方定价页文本模型表移除，独立文档页 301 跳转至 `agnes-30-flash`，按**已下线**处理；`agnes-3.0-pro` 新增 2026-12-03～12-31 闲时七折（详见第 0 章）
+> 状态更新（2026-12-31）：新增 `agnes-3.1-flash`（符合条件的 default 用户三项体验价 $0）与 `agnes-3.1-pro`（付费、无免费体验价），均为**灰度上线**；`agnes-3.0-pro` 闲时七折延长至 2027-01-31 23:59:59（详见第 0 章）
+> 状态更新（2026-12-03）：`agnes-2.5-flash` 已从官方定价页文本模型表移除，独立文档页 301 跳转至 `agnes-30-flash`，按**已下线**处理；`agnes-3.0-pro` 新增 2026-12-03～12-31 闲时七折（2026-12-31 已延长至 2027-01-31，详见第 0 章）
 > 状态更新（2026-11-21）：`agnes-2.5-flash` 官方已公告 **2026-11-30 下线**，请迁移至 `agnes-3.0-flash`（下线前仍按现行免费/计费规则）；`agnes-sys1-1.0` 已由「即将上线」改为 **「已正式上线」**（专用接口 `POST /v1/systemone`，输入 $0.03/M、输出免费，账户权限以控制台为准）。
 > 状态更新（2026-11-22）：`agnes-3.0-pro` 独立文档页（国际站 + 国内站）已由「即将上线」改为 **「已正式上线」**，与定价页口径一致（刊例价 $0.01/$0.10/$0.30，与 2.5-pro-beta / theta 同档；上下文 1M、最大输出 256K），账户可用性以控制台为准。
 > 状态更新（2026-11-20）：`agnes-3.0-pro` 在官方定价页已标注**「已正式上线」**（刊例价 $0.01/$0.10/$0.30），当时独立文档页仍写「即将上线」（该口径不一致已于 2026-11-22 消除）。另新增决策模型 `agnes-sys1-1.0`（已正式上线，专用接口 `POST /v1/systemone`，输入 $0.03/M、输出免费）。
@@ -604,9 +619,11 @@ Agent：（参考 Skill 视频排查指南 → 检查 video_id vs task_id → �
 | 场景 | 推荐模型 | 端点 |
 |------|----------|------|
 | **Agent 编程 / 工具调用 / 长任务（最新 · 免费）** | `agnes-3.0-flash`（免费） | `/v1/chat/completions`、`/v1/responses`、`/v1/messages` |
+| 高效率 Agent / 长程 3D 编程（灰度上线 · 条件默认用户免费体验） | `agnes-3.1-flash` | `/v1/chat/completions`、`/v1/responses`、`/v1/messages` |
+| 复杂任务 Agent / 专业办公 / 科学推理（灰度上线 · 付费） | `agnes-3.1-pro` | `/v1/chat/completions`、`/v1/responses`、`/v1/messages` |
 | 通用对话 / 高并发 / 低成本（推荐） | `agnes-3.0-flash`（免费） | `/v1/chat/completions`、`/v1/responses`、`/v1/messages` |
 | ~~编程 / Agent / 推理 / 图片理解（已下线）~~ | ~~`agnes-2.5-flash`~~ → 请迁至 `agnes-3.0-flash` | `/v1/chat/completions`（另支持 Responses / Messages） |
-| 新一代 Pro / 智能体·文档·科学编码（付费，已正式上线；12-03～12-31 闲时七折） | `agnes-3.0-pro` | `/v1/chat/completions`、`/v1/responses`、`/v1/messages` |
+| 新一代 Pro / 智能体·文档·科学编码（付费，已正式上线；12-03～2027-01-31 闲时七折） | `agnes-3.0-pro` | `/v1/chat/completions`、`/v1/responses`、`/v1/messages` |
 | 高级推理 / 复杂编码（付费，GA） | `agnes-2.5-pro` | `/v1/chat/completions` |
 | 高级推理 / 复杂编码（付费，Beta） | `agnes-2.5-pro-beta` | `/v1/chat/completions` |
 | 高级推理 / 复杂编码（付费，Alpha） | `agnes-2.5-pro-alpha` | `/v1/chat/completions` |
@@ -921,9 +938,29 @@ curl https://apihub.agnes-ai.com/v1/chat/completions \
 - 上下文 **1M Token**、最大输出 **256K Token**（2026-11-22 官方独立文档页补齐；此前本 Skill 记 65,536 输出，以官方文档当前 256K 为准）
 - 输入（2026-11-26 官方补录）：文本 + 图像 URL + **视频画面**（Chat Completions 的 `messages[].content` 中传 `video_url` 内容块，MP4 Base64 Data URI；详见第 0 章视频理解公告）；输出：文本（Reasoning）；支持工具调用、Thinking 模式、流式输出
 - 价格：输入缓存命中 `$0.01/M`、输入 `$0.10/M`、输出 `$0.30/M`（与 2.5-pro-beta / theta 同档，低于 2.5-pro）
-- **闲时优惠（2026-12-03～2026-12-31 23:59:59，UTC+8）**：周一至周五 21:00～次日 09:00、周六日全天，刊例价 ×0.7 → 输入缓存未命中 `$0.07/M`、缓存命中 `$0.007/M`、输出 `$0.21/M`；Agent Plan 用户可叠加套餐折扣：`Credits = 刊例价对应 Credits × 套餐折扣系数 × 0.7`。非优惠时段/活动结束后恢复常规计费，来源见第 0 章与官方定价页
+- **闲时优惠（2026-12-03～2027-01-31 23:59:59，UTC+8；2026-12-31 官方延长）**：周一至周五 21:00～次日 09:00、周六日全天，刊例价 ×0.7 → 输入缓存未命中 `$0.07/M`、缓存命中 `$0.007/M`、输出 `$0.21/M`；Agent Plan 用户可叠加套餐折扣：`Credits = 刊例价对应 Credits × 套餐折扣系数 × 0.7`。非优惠时段/活动结束后恢复常规计费，来源见第 0 章与官方定价页
 - 状态：官方定价页（2026-11-20）与独立文档页（2026-11-22，国际站 + 国内站）均已标注 **「已正式上线」**，此前口径不一致已消除；账户可用性以控制台为准。推理类任务建议 `max_tokens` 给足，响应 `status: incomplete` 时提高后重试；Responses 输出从 `output[].content[].text`（`output_text`）读取，无顶层 `output_text`
 - 官方文档（国际站）：https://www.agnes-ai.com/zh-Hans/docs/agnes-30-pro ；官方文档（国内站）：https://www.agnes-ai.cn/zh-Hans/docs/agnes-30-pro
+
+### agnes-3.1-flash（高效率 Agent 模型 · 灰度上线 · 2026-12-31 新增）
+
+- 模型 ID：`agnes-3.1-flash`；状态 **灰度上线**（面向符合条件的账户逐步开放，调用前在 Platform 控制台或用已授权 Key 查询 `GET /v1/models` 确认可用；可用性与速率限制以账户为准）
+- 端点（三选一，共用同一 Base URL 与 Key）：`POST /v1/chat/completions`（`Authorization: Bearer`）、`POST /v1/responses`（`input` 代替 `messages`）、`POST /v1/messages`（`x-api-key` + `anthropic-version: 2023-06-01`）
+- 上下文 **1M Token（1,048,576）**、最大输出 **65,536 Token**；输入模态：**文本、图像、视频画面**（Chat Completions 的 `messages[].content` 支持 `text` / `image_url` / `video_url` 内容块，`video_url.url` 为 MP4 Base64 Data URI），输出：文本
+- 能力：Thinking 模式（OpenAI `chat_template_kwargs.enable_thinking` / Anthropic 顶层 `thinking`）、工具调用（`tools` / `tool_choice`）、流式输出；Reasoning Effort 推理档位 **`none` / `low` / `high` / `xhigh`**
+- 定位：高频工具调用、代码生成、长上下文与**长程 3D 编程**（可结合 AGH 迭代 Three.js / Blender Python 等场景代码；模型原生输出文本/代码/工具调用，不直接输出二进制 3D 文件）
+- 价格（国际站，每百万 Token）：输入缓存命中 **`$0.0025`**（普通输入单价的 5%）、普通输入 **`$0.05`**、输出 **`$0.20`**；**符合条件的默认用户三项天使用户体验价均为 `$0`**（国内站刊例价 ¥0.015 / ¥0.30 / ¥1.20，体验价均 ¥0）。Agent Plan 按刊例价及适用套餐折扣计费，不使用体验价；仅服务端确认命中的输入 Token 适用缓存价格
+- 官方文档（国际站）：https://www.agnes-ai.com/zh-Hans/docs/agnes-31-flash ；官方文档（国内站）：https://www.agnes-ai.cn/zh-Hans/docs/agnes-31-flash
+
+### agnes-3.1-pro（复杂任务 Agent 模型 · 灰度上线 · 2026-12-31 新增）
+
+- 模型 ID：`agnes-3.1-pro`；状态 **灰度上线**（调用前查 `GET /v1/models` 确认可用；模型可用性与速率限制以账户为准）
+- 端点（三选一）：`POST /v1/chat/completions`、`POST /v1/responses`、`POST /v1/messages`（认证规则同 3.1 Flash）；Responses 响应可能包含 `reasoning` 项，生成正文从 `output[].type = "message"` 中 `output[].content[].type = "output_text"` 读取，无顶层 `output_text` 便捷字段；`status: incomplete` 时增大 `max_output_tokens` 重试
+- 上下文 **1M Token（1,000,000）**、最大输出 **65,536 Token**；输入模态：**文本、图像、视频画面**（`video_url` MP4 Base64 Data URI；图像 URL 输入须账户已开通对应权限），输出：文本
+- 能力：Thinking 模式、工具调用、流式输出；Reasoning Effort 推理档位 **`low` / `medium` / `xhigh`**
+- 定位：复杂智能体任务、专业办公、科学推理与高难度长程 3D 编程
+- 价格（国际站，每百万 Token）：输入缓存命中 **`$0.003`**（普通输入单价的 2%）、普通输入 **`$0.15`**、输出 **`$0.60`**；**不提供免费天使用户体验价**（体验价列同刊例价；国内站 ¥0.02 / ¥1.00 / ¥4.00）。Agent Plan 按刊例价及适用套餐折扣计费，不使用体验价
+- 官方文档（国际站）：https://www.agnes-ai.com/zh-Hans/docs/agnes-31-pro ；官方文档（国内站）：https://www.agnes-ai.cn/zh-Hans/docs/agnes-31-pro
 
 ### agnes-sys1-1.0（决策模型 · 已正式上线 · 2026-11-21 状态更新）
 
