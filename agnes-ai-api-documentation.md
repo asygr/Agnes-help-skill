@@ -1,8 +1,8 @@
 # Agnes AI API 完整文档
 
-> **文档版本：** v1.3.21
+> **文档版本：** v1.3.22
 > **来源：** https://agnes-ai.com/doc/overview 及其子页面
-> **整理时间：** 2026-12-31（2026-12-31 国际站 + 国内站定价页 / agnes-31-flash / agnes-31-pro / tokenplan 交叉核对：官方新增 `agnes-3.1-flash` 与 `agnes-3.1-pro` 两款 3.1 文本模型，状态均为「灰度上线」；`agnes-3.1-flash` 缓存 `$0.0025/M`（普通输入 5%）/ 输入 `$0.05/M` / 输出 `$0.20/M`，符合条件的 default 用户三项体验价均 `$0`，Reasoning Effort `none`/`low`/`high`/`xhigh`，1M（1,048,576）上下文 / 65,536 输出；`agnes-3.1-pro` 缓存 `$0.003/M`（普通输入 2%）/ 输入 `$0.15/M` / 输出 `$0.60/M`，无免费体验价，Reasoning Effort `low`/`medium`/`xhigh`，1M（1,000,000）上下文 / 65,536 输出；两款均支持三端点、文本+图像+视频画面输入、Thinking 与工具调用，调用前查询 `GET /v1/models` 确认可用；国内站 ¥0.015/¥0.30/¥1.20 与 ¥0.02/¥1.00/¥4.00。同时 `agnes-3.0-pro` 闲时七折有效期由 2026-12-31 23:59:59 延长至 **2027-01-31 23:59:59（UTC+8）**，系数、时段与单价不变；详见新增「Agnes 3.1 Flash / 3.1 Pro」章节与第九章 / 第十章 10.7）。2026-12-30（2026-12-30 国际站 + 国内站订阅计划页交叉核对：Agent Plan 文本模型 RPM 由 `Lite 60 / Plus 100 / Pro 200 / Max 500` 提升至 **`Lite 120 / Plus 200 / Pro 400 / Max 1000`**，套餐卡片与 RPM 表均已更新；套餐价格、Credits、图片与视频 RPM、模型折扣、5 小时窗口限额限时取消与扣款顺序、积分包、换算基准与模型集合、价格、闲时七折、下线状态均无变化；详见第十章 10.2 / 10.7）。2026-12-12（2026-12-12 国际站定价页 / agh-overview / agh / agh-api / agh-billing + 国内站定价页交叉核对：官方 Agnes Harness API（AGH）已由「后续规划、当前未开放」转为控制台开放，定价页新增 AGH 独立计费章节并上线四个独立文档页；云端沙箱 $0.10/小时（国内站 ¥0.70/小时，分钟级结算、最低 1 分钟）、工具调用 $0.01/次（¥0.07/次，当前限免、仅成功调用计费）、模型调用按所选模型价格与 Token 用量计费，三者分开核算；详见新增章节「Agnes Harness API（AGH）」。其余模型集合、USD / ¥ 价格、RPM、订阅与折扣无变化；2026-12-10 国际站 + 国内站定价页 / agnes-video-30-preview 独立文档页交叉核对：Agnes Video 3.0 Preview 分辨率口径订正为**仅 1080P 单档**，`size` 参数仅 `"1080P"`，此前 480P/720P/1080P 三档作废；价格 $0.08/秒（国内站 ¥0.50/秒）、接口与轮询建议不变；其余模型集合、价格、RPM、订阅与折扣无变化；2026-12-08 国际站 + 国内站定价页 / 订阅计划页 / agnes-video-30-preview 独立文档页交叉核对：Agnes Video 3.0 Preview 由「待上线、价格与接口待公布」改为**已在国际站上线、优先 Agent Plan 体验**，公布模型 ID `agnes-video-3.0-preview`、仅文生视频、480P/720P/1080P 刊例价 $0.08/秒（国内站 ¥0.50/秒）、创建 `POST /v1/videos`、查询 `GET /agnesapi?video_id=...&model_name=...`（不含 `/v1` 前缀）与查询超时/轮询建议；其余模型集合、价格、RPM、订阅与折扣无变化；2026-12-07 国际站 + 国内站定价页 / agnes-video-30-preview 独立文档页交叉核对：官方新增 Agnes Video 3.0 Preview 预告，状态待上线、仅文生视频、刊例价与接口参数待公布，尚未开放调用；其余模型集合、价格、RPM、订阅与折扣无变化；2026-12-03 国际站 + 国内站定价页 / 3.0 Pro 文档 / 订阅计划页交叉核对：新增 `agnes-3.0-pro` 闲时七折（12-03～12-31 23:59:59，UTC+8，工作日 21:00～次日 09:00 + 周末全天；$0.07 / $0.007 / $0.21 每百万 Token，国内站 ¥0.49 / ¥0.049 / ¥1.40；Agent Plan 叠加套餐折扣 ×0.7）；`agnes-2.5-flash` 已从官方定价页文本模型表移除且独立文档页 301 跳转至 `agnes-30-flash`，按已下线处理，统一迁移至 `agnes-3.0-flash`；2026-11-30 官方国际站 + 国内站订阅计划页现行口径：**Agent Plan 5 小时窗口限额限时取消，恢复时间以公告为准**，活动期间按套餐剩余 Credits 使用、不受原窗口额度限制，新增「5 小时窗口限时取消与扣款顺序」，本地此前「受每 5 小时窗口限额约束」口径已订正；套餐价格 / 折扣 / 积分包 / 换算基准与模型集合、价格、RPM、下线日期均无变化；2026-11-26 官方国际站 + 国内站 agnes-30-flash / agnes-30-pro 独立文档页均补录视频理解输入模态：Chat Completions 的 `messages[].content` 支持 `video_url` 内容块 / MP4 Base64 Data URI，价格与模型集合不变；2026-11-23 官方发布《Agnes 新模型上线及旧模型下线通知》，正式确认 agnes-3.0-pro 文本模型与 agnes-sys1-1.0 决策模型已上线且**两款均为付费模型**、agnes-2.5-flash 于 2026-11-30 在国内/国际站下线并迁移 agnes-3.0-flash；2026-11-22 agnes-3.0-pro 独立文档页「即将上线」改为「已正式上线」、补齐 1M 上下文 / 256K 最大输出、与定价页口径一致；2026-11-21 官方发布 agnes-2.5-flash 下线公告：2026-11-30 下线并迁移至 agnes-3.0-flash；agnes-sys1-1.0 已正式上线；2026-11-20 定价页新增决策模型 agnes-sys1-1.0 及独立文档页 agnes-sys1-10、agnes-3.0-pro 定价页标注「已正式上线」；2026-10-29 订阅体系重构：新增 Agent Plan 主推订阅，免费/企业 RPM 改为动态调整；2026-11-08 定价页新增付费推理模型 agnes-2.5-pro-theta；2026-11-10 该模型刊例价由 pro 档 $0.045/$0.45/$0.90 下调至 beta 档 $0.01/$0.10/$0.30）
+> **整理时间：** 2027-01-02（2027-01-02 国际站 https://www.agnes-ai.com/zh-Hans/docs/overview 、https://www.agnes-ai.com/zh-Hans/docs/post-training + 国内站 https://www.agnes-ai.cn/zh-Hans/docs/overview 、https://www.agnes-ai.cn/zh-Hans/docs/post-training 、https://www.agnes-ai.cn/zh-Hans/docs/post-training-quickstart 、https://www.agnes-ai.cn/zh-Hans/docs/post-training-workflow 、https://www.agnes-ai.cn/zh-Hans/docs/post-training-billing 交叉核对：官方开发者服务新增第三类「模型后训服务」，与模型 API、Agnes Harness API 并列，使用**后训服务专用 Key**，与模型 API Key `sk-` / AGH Key `agh_sk_` 三者独立不可混用；通过 Platform 开通、安装 AGH + 官方后训插件 `agh-app-posttrain.git`（Extension API `^5.31.0`，推荐 `5.32.0`）并在「后训练工作台」登录，**不是模型 API REST 接口**；训练数据 UTF-8 JSON 数组 / JSONL（非空、≤ 4 MiB）、评测题集独立样本，按 GPU / CPU / 存储实际用量计费，关闭本地客户端不终止云端任务；详见新增「模型后训服务（Post-training）」章节）。2026-12-31（2026-12-31 国际站 + 国内站定价页 / agnes-31-flash / agnes-31-pro / tokenplan 交叉核对：官方新增 `agnes-3.1-flash` 与 `agnes-3.1-pro` 两款 3.1 文本模型，状态均为「灰度上线」；`agnes-3.1-flash` 缓存 `$0.0025/M`（普通输入 5%）/ 输入 `$0.05/M` / 输出 `$0.20/M`，符合条件的 default 用户三项体验价均 `$0`，Reasoning Effort `none`/`low`/`high`/`xhigh`，1M（1,048,576）上下文 / 65,536 输出；`agnes-3.1-pro` 缓存 `$0.003/M`（普通输入 2%）/ 输入 `$0.15/M` / 输出 `$0.60/M`，无免费体验价，Reasoning Effort `low`/`medium`/`xhigh`，1M（1,000,000）上下文 / 65,536 输出；两款均支持三端点、文本+图像+视频画面输入、Thinking 与工具调用，调用前查询 `GET /v1/models` 确认可用；国内站 ¥0.015/¥0.30/¥1.20 与 ¥0.02/¥1.00/¥4.00。同时 `agnes-3.0-pro` 闲时七折有效期由 2026-12-31 23:59:59 延长至 **2027-01-31 23:59:59（UTC+8）**，系数、时段与单价不变；详见新增「Agnes 3.1 Flash / 3.1 Pro」章节与第九章 / 第十章 10.7）。2026-12-30（2026-12-30 国际站 + 国内站订阅计划页交叉核对：Agent Plan 文本模型 RPM 由 `Lite 60 / Plus 100 / Pro 200 / Max 500` 提升至 **`Lite 120 / Plus 200 / Pro 400 / Max 1000`**，套餐卡片与 RPM 表均已更新；套餐价格、Credits、图片与视频 RPM、模型折扣、5 小时窗口限额限时取消与扣款顺序、积分包、换算基准与模型集合、价格、闲时七折、下线状态均无变化；详见第十章 10.2 / 10.7）。2026-12-12（2026-12-12 国际站定价页 / agh-overview / agh / agh-api / agh-billing + 国内站定价页交叉核对：官方 Agnes Harness API（AGH）已由「后续规划、当前未开放」转为控制台开放，定价页新增 AGH 独立计费章节并上线四个独立文档页；云端沙箱 $0.10/小时（国内站 ¥0.70/小时，分钟级结算、最低 1 分钟）、工具调用 $0.01/次（¥0.07/次，当前限免、仅成功调用计费）、模型调用按所选模型价格与 Token 用量计费，三者分开核算；详见新增章节「Agnes Harness API（AGH）」。其余模型集合、USD / ¥ 价格、RPM、订阅与折扣无变化；2026-12-10 国际站 + 国内站定价页 / agnes-video-30-preview 独立文档页交叉核对：Agnes Video 3.0 Preview 分辨率口径订正为**仅 1080P 单档**，`size` 参数仅 `"1080P"`，此前 480P/720P/1080P 三档作废；价格 $0.08/秒（国内站 ¥0.50/秒）、接口与轮询建议不变；其余模型集合、价格、RPM、订阅与折扣无变化；2026-12-08 国际站 + 国内站定价页 / 订阅计划页 / agnes-video-30-preview 独立文档页交叉核对：Agnes Video 3.0 Preview 由「待上线、价格与接口待公布」改为**已在国际站上线、优先 Agent Plan 体验**，公布模型 ID `agnes-video-3.0-preview`、仅文生视频、480P/720P/1080P 刊例价 $0.08/秒（国内站 ¥0.50/秒）、创建 `POST /v1/videos`、查询 `GET /agnesapi?video_id=...&model_name=...`（不含 `/v1` 前缀）与查询超时/轮询建议；其余模型集合、价格、RPM、订阅与折扣无变化；2026-12-07 国际站 + 国内站定价页 / agnes-video-30-preview 独立文档页交叉核对：官方新增 Agnes Video 3.0 Preview 预告，状态待上线、仅文生视频、刊例价与接口参数待公布，尚未开放调用；其余模型集合、价格、RPM、订阅与折扣无变化；2026-12-03 国际站 + 国内站定价页 / 3.0 Pro 文档 / 订阅计划页交叉核对：新增 `agnes-3.0-pro` 闲时七折（12-03～12-31 23:59:59，UTC+8，工作日 21:00～次日 09:00 + 周末全天；$0.07 / $0.007 / $0.21 每百万 Token，国内站 ¥0.49 / ¥0.049 / ¥1.40；Agent Plan 叠加套餐折扣 ×0.7）；`agnes-2.5-flash` 已从官方定价页文本模型表移除且独立文档页 301 跳转至 `agnes-30-flash`，按已下线处理，统一迁移至 `agnes-3.0-flash`；2026-11-30 官方国际站 + 国内站订阅计划页现行口径：**Agent Plan 5 小时窗口限额限时取消，恢复时间以公告为准**，活动期间按套餐剩余 Credits 使用、不受原窗口额度限制，新增「5 小时窗口限时取消与扣款顺序」，本地此前「受每 5 小时窗口限额约束」口径已订正；套餐价格 / 折扣 / 积分包 / 换算基准与模型集合、价格、RPM、下线日期均无变化；2026-11-26 官方国际站 + 国内站 agnes-30-flash / agnes-30-pro 独立文档页均补录视频理解输入模态：Chat Completions 的 `messages[].content` 支持 `video_url` 内容块 / MP4 Base64 Data URI，价格与模型集合不变；2026-11-23 官方发布《Agnes 新模型上线及旧模型下线通知》，正式确认 agnes-3.0-pro 文本模型与 agnes-sys1-1.0 决策模型已上线且**两款均为付费模型**、agnes-2.5-flash 于 2026-11-30 在国内/国际站下线并迁移 agnes-3.0-flash；2026-11-22 agnes-3.0-pro 独立文档页「即将上线」改为「已正式上线」、补齐 1M 上下文 / 256K 最大输出、与定价页口径一致；2026-11-21 官方发布 agnes-2.5-flash 下线公告：2026-11-30 下线并迁移至 agnes-3.0-flash；agnes-sys1-1.0 已正式上线；2026-11-20 定价页新增决策模型 agnes-sys1-1.0 及独立文档页 agnes-sys1-10、agnes-3.0-pro 定价页标注「已正式上线」；2026-10-29 订阅体系重构：新增 Agent Plan 主推订阅，免费/企业 RPM 改为动态调整；2026-11-08 定价页新增付费推理模型 agnes-2.5-pro-theta；2026-11-10 该模型刊例价由 pro 档 $0.045/$0.45/$0.90 下调至 beta 档 $0.01/$0.10/$0.30）
 > **GitHub 仓库：** https://github.com/lj1270998580-crypto/Agnes-help-skill
 > **本文档整合了 Agnes AI API 官方在线文档的全部内容，方便 Agent 快速获取信息**
 
@@ -31,7 +31,10 @@
 16. [Agnes Video 3.0 Preview（已上线 · 仅文生视频）](#agnes-video-30-preview已上线--仅文生视频)（2026-12 新增）
 17. [Agnes Harness API（AGH · 托管沙箱服务）](#agnes-harness-apiagh--托管沙箱服务)（2026-12 新增，非模型接口）
 18. [Agnes 3.1 Flash / 3.1 Pro（灰度上线 · 2026-12-31 新增）](#agnes-31-flash--31-pro灰度上线--2026-12-31-新增)
+19. [模型后训服务（Post-training · 2027-01-02 补录 · 非模型接口）](#模型后训服务post-training--2027-01-02-补录--非模型接口)
 
+> **🛠️ 2027-01-02 官方更新（补录）：模型后训服务（Post-training）上线，开发者服务扩展为三类、凭据独立不可混用。** 官方国际站 https://www.agnes-ai.com/zh-Hans/docs/overview 与国内站 https://www.agnes-ai.cn/zh-Hans/docs/overview 的「核心能力」卡片由「模型 API + Agnes Harness API」扩展为 **「模型 API / Agnes Harness API / 模型后训服务」**，Base URL 段落同步写明「AGH 和后训服务使用独立凭据及连接方式」。国内站上线 [模型后训服务](https://www.agnes-ai.cn/zh-Hans/docs/post-training)、[后训服务快速接入](https://www.agnes-ai.cn/zh-Hans/docs/post-training-quickstart)、[模型后训使用指南](https://www.agnes-ai.cn/zh-Hans/docs/post-training-workflow)、[后训计费与常见问题](https://www.agnes-ai.cn/zh-Hans/docs/post-training-billing) 四页；国际站仅上线 [模型后训服务](https://www.agnes-ai.com/zh-Hans/docs/post-training) 概述页，注明国际站开放范围与计费以 Platform 控制台为准、官方接入文档指向中国站（其余三页跳转 overview）。页面 `dateModified` 为 2026-12-31T05:53:50–51Z，属 2026-12-31 晚间巡检漏检，按 2026-12-12 补录 AGH 的同等惯例补录。**三类凭据不可混用**：模型 API Key `sk-` / AGH API Key `agh_sk_` / **后训服务专用 Key**；模型 API Key 与 AGH API Key 均不能替代后训服务专用 Key，国际站未显示后训服务时勿将国内站 Key 用于国际站服务。接入方式：国内站 Platform 控制台「开发者服务 → 后训服务」开通并获取后训 Key → 安装 Agnes Harness（`https://github.com/AgnesAI-Labs/agnes-harness`）与官方后训插件 `https://github.com/AgnesAI-Labs/agh-app-posttrain.git`（AGH Extension API `^5.31.0`，推荐 `5.32.0`）→ 插件管理启用 → 侧栏「后训练工作台」粘贴后训 Key 登录并选择项目；**不是 `/v1/chat/completions` 系列 REST 接口**。训练数据为 UTF-8 JSON 数组 / JSONL（非空且 ≤ 4 MiB），评测题集须用独立样本；按 GPU / CPU / 存储实际用量由 Platform 计费，关闭本地客户端 / 工作台不等于终止云端训练、评测或推理服务，须在工作台申请停止并核对资源释放状态；提交超时或断连时先按账号 / 项目 / 任务 ID 核对原提交记录，避免重复提交。其余模型集合、USD / ¥ 价格、RPM、订阅、折扣、积分包、换算基准、闲时七折、2.5-flash 下线、Video 3.0 Preview 仅 1080P、AGH 计费与实名认证均无变化。详见新增「模型后训服务（Post-training）」章节。
+>
 > **🆕 2026-12-31 官方更新：Agnes 3.1 Flash / 3.1 Pro 灰度上线，agnes-3.0-pro 闲时七折延长至 2027-01-31。** 国际站 https://www.agnes-ai.com/zh-Hans/docs/pricing 、https://www.agnes-ai.com/zh-Hans/docs/agnes-31-flash 、https://www.agnes-ai.com/zh-Hans/docs/agnes-31-pro 、https://www.agnes-ai.com/zh-Hans/docs/tokenplan 与国内站对应页面（https://www.agnes-ai.cn/zh-Hans/docs/pricing 、https://www.agnes-ai.cn/zh-Hans/docs/agnes-31-flash 、https://www.agnes-ai.cn/zh-Hans/docs/agnes-31-pro ）两站 live 一致。两款状态均为**「灰度上线」**，面向符合条件的账户逐步开放，调用前须在 Platform 控制台或使用已授权 Key 查询 `GET /v1/models` 确认可用；可用性与速率限制以账户为准。`agnes-3.1-flash`（高效率 Agent / 长程 3D 编程）：1M Token（1,048,576）上下文 / 65,536 输出、三端点、文本+图像+视频画面输入、Thinking、工具调用、Reasoning Effort `none`/`low`/`high`/`xhigh`，刊例价缓存 `$0.0025/M`（普通输入单价 5%）/ 普通输入 `$0.05/M` / 输出 `$0.20/M`，符合条件的 default 用户三项体验价均 `$0`（国内站 ¥0.015 / ¥0.30 / ¥1.20，体验价均 ¥0）。`agnes-3.1-pro`（复杂任务 Agent / 专业办公 / 科学推理 / 长程 3D 编程）：1M Token（1,000,000）上下文 / 65,536 输出、三端点、文本+图像+视频画面输入、Thinking、工具调用、Reasoning Effort `low`/`medium`/`xhigh`，刊例价缓存 `$0.003/M`（普通输入单价 2%）/ 普通输入 `$0.15/M` / 输出 `$0.60/M`，**不提供免费天使用户体验价**（国内站 ¥0.02 / ¥1.00 / ¥4.00）。Agent Plan 用户按刊例价及适用套餐折扣计费，不使用体验价；缓存命中仅对服务端确认命中的输入 Token 生效。同期官方将 `agnes-3.0-pro` 闲时七折有效期由 2026-12-31 23:59:59 **延长至 2027-01-31 23:59:59（UTC+8）**，时段、系数 0.7、闲时单价（`$0.07` / `$0.007` / `$0.21`，国内站 ¥0.49 / ¥0.049 / ¥1.40）与 Agent Plan 叠加规则不变。其余模型、既有价格、RPM、订阅、折扣、积分包、换算基准、2.5-flash 下线、Video 3.0 Preview 仅 1080P、AGH 计费均无变化。详见新增「Agnes 3.1 Flash / 3.1 Pro」章节与第九章 / 第十章 10.7。
 >
 > **🚀 2026-12-30 官方更新：Agent Plan 文本模型 RPM 提升至 `Lite 120 / Plus 200 / Pro 400 / Max 1000`。** 国际站 https://www.agnes-ai.com/zh-Hans/docs/tokenplan 与国内站 https://www.agnes-ai.cn/zh-Hans/docs/tokenplan 的「套餐与价格」四档月付 / 年付卡片及「Agent Plan RPM」表均已将文本模型 RPM 由此前的 `Lite 60 / Plus 100 / Pro 200 / Max 500` 提升为 **`Lite 120 / Plus 200 / Pro 400 / Max 1000`**（约翻倍），两站 live 一致。套餐价格、Credits、图片 RPM（1K 60/80/100/150、2K 40/60/80/100、3K/4K 1/1/2/2）、视频 RPM（2/2/3/5）、模型折扣、5 小时窗口限额限时取消与扣款顺序、加购积分包、6,600 Credits = $1 换算基准、Token Plan 与免费/企业 RPM 动态调整，以及模型集合、USD / ¥ 价格、闲时七折、2.5-flash 下线、Video 3.0 Preview 仅 1080P、AGH 计费均无变化。详见第十章 10.2 / 10.7。
@@ -3361,6 +3364,54 @@ Content-Type: application/json
 - 国际站 3.1 Pro：https://www.agnes-ai.com/zh-Hans/docs/agnes-31-pro
 - 国内站 3.1 Flash：https://www.agnes-ai.cn/zh-Hans/docs/agnes-31-flash
 - 国内站 3.1 Pro：https://www.agnes-ai.cn/zh-Hans/docs/agnes-31-pro
+
+---
+
+## 模型后训服务（Post-training · 2027-01-02 补录 · 非模型接口）
+
+> 来源：国际站 [概述](https://www.agnes-ai.com/zh-Hans/docs/overview)、[模型后训服务](https://www.agnes-ai.com/zh-Hans/docs/post-training) 与国内站 [概述](https://www.agnes-ai.cn/zh-Hans/docs/overview)、[模型后训服务](https://www.agnes-ai.cn/zh-Hans/docs/post-training)、[后训服务快速接入](https://www.agnes-ai.cn/zh-Hans/docs/post-training-quickstart)、[模型后训使用指南](https://www.agnes-ai.cn/zh-Hans/docs/post-training-workflow)、[后训计费与常见问题](https://www.agnes-ai.cn/zh-Hans/docs/post-training-billing)（页面 `dateModified` 为 2026-12-31T05:53:50–51Z，2027-01-02 交叉核对；国际站开放范围与计费以 Platform 控制台为准，官方接入文档指向中国站）。
+
+### 服务定位与三类凭据
+
+官方开发者服务现分为三类，彼此**独立、凭据不可混用**：
+
+| 开发者服务 | 凭据 | 接入方式 |
+|------------|------|----------|
+| 模型 API | 模型 API Key（`sk-`） | `POST /v1/chat/completions` 等 REST / 兼容端点 |
+| Agnes Harness API（AGH） | AGH API Key（`agh_sk_`） | 托管智能体 + 云端沙箱（见上一章节） |
+| **模型后训服务（Post-training）** | **后训服务专用 Key** | Platform 开通 + AGH 官方后训插件「后训练工作台」 |
+
+- 模型 API Key 与 AGH API Key **均不能**替代后训服务专用 Key；反之亦然
+- 国内站控制台 https://platform.agnes-ai.cn →「开发者服务 → 后训服务」开通并获取后训 Key
+- 国际站 Platform 开发者服务中未显示后训服务时，**勿将国内站 Key 用于国际站服务**；国际站开放范围与计费以控制台为准
+
+### 接入流程（非 REST 接口）
+
+1. 安装 Agnes Harness：`https://github.com/AgnesAI-Labs/agnes-harness`
+2. 安装官方后训插件：`https://github.com/AgnesAI-Labs/agh-app-posttrain.git`（要求 AGH Extension API `^5.31.0`，官方推荐 `5.32.0`）
+3. 在插件管理中启用插件，进入侧栏「后训练工作台」
+4. 粘贴后训服务专用 Key 登录并选择项目（插件登录凭据保存在服务运行内存中，退出 / 重启需重新登录）
+5. 按「数据 → 配方 → 审批 → 模型版本 → 部署试聊 → 独立评测与实验对比 → 释放资源」流程推进
+
+### 数据与核心能力
+
+- 核心能力：模型训练、模型资产管理、模型部署、模型评测、实验对比、Agent 协助
+- 训练数据：UTF-8 编码的 JSON 数组 / JSONL，文件非空且 **≤ 4 MiB**；Alpaca 训练样本 `instruction` / `output` 必填、`input` 可选
+- 评测题集：须使用**独立样本**，`caseId` / `prompt` / `answer` 必填且 `caseId` 唯一，不得与训练样本混用
+
+### 计费、停机与排错
+
+- 由 Platform 按实际 **GPU / CPU / 存储**用量与账单规则管理，具体价格、余额门槛与结算周期以控制台为准
+- 关闭工作台 / 停止 Agent 提醒 / 退出本地客户端**不会**终止云端训练、评测或推理服务；须在工作台申请停止、处理审批并核对资源最终释放状态，避免持续计费
+- 任务提交超时或断连时，先按账号 / 项目 / 任务 ID 核对原提交记录，不要盲目重提，以免重复使用资源并产生额外费用
+
+### 官方文档
+
+- 国际站模型后训服务：https://www.agnes-ai.com/zh-Hans/docs/post-training
+- 国内站概述：https://www.agnes-ai.cn/zh-Hans/docs/post-training
+- 国内站快速接入：https://www.agnes-ai.cn/zh-Hans/docs/post-training-quickstart
+- 国内站使用指南：https://www.agnes-ai.cn/zh-Hans/docs/post-training-workflow
+- 国内站计费与常见问题：https://www.agnes-ai.cn/zh-Hans/docs/post-training-billing
 
 ---
 

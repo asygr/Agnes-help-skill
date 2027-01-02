@@ -1,6 +1,6 @@
 ---
 name: agnes-ai-support
-version: "1.3.21"
+version: "1.3.22"
 description: |
   Agnes AI API 接入支持与问题排查 Skill。帮助新用户完成 Agnes AI API 的接入配置，
   诊断和解决接入过程中遇到的认证、参数、响应、图像生成、视频生成等各类问题。
@@ -14,9 +14,9 @@ description: |
 
 # Agnes AI API 接入支持与问题排查
 
-> **Skill 版本：** v1.3.21
+> **Skill 版本：** v1.3.22
 > **适用工具：** OpenClaw / Claude Code / Claude Desktop / Hermes / Codex / WorkBuddy / Cherry Studio / Opencode / Kimi Work
-> **更新日期：** 2026-12-31
+> **更新日期：** 2027-01-02
 > **官方 Bug 反馈：** https://github.com/AgnesAI-Labs/Agnes-AI/issues
 > **官方进度看板：** https://github.com/users/AgnesAI-Labs/projects/1
 > **官方 Bug 反馈：** https://github.com/AgnesAI-Labs/Agnes-AI/issues
@@ -272,9 +272,21 @@ Agent：（参考 Skill 视频排查指南 → 检查 video_id vs task_id → �
 
 ---
 
-## 0. 重要公告（最新：2026-12-31）
+## 0. 重要公告（最新：2027-01-02）
 
-> 最新公告见下方「🆕 Agnes 3.1 Flash / 3.1 Pro 灰度上线 + 3.0 Pro 闲时七折延长至 2027-01-31」。以下为 RPM 提升、AGH 开放、分辨率订正、闲时优惠、限时取消 5 小时窗口、视频理解、模型上线与历史公告，仅作留存。
+> 最新公告见下方「🛠️ 模型后训服务上线：AGH 后训练工作台 + 后训专用 Key」。以下为 Agnes 3.1 灰度上线、RPM 提升、AGH 开放、分辨率订正、闲时优惠、限时取消 5 小时窗口、视频理解、模型上线与历史公告，仅作留存。
+
+### 🛠️ 模型后训服务上线：AGH 后训练工作台 + 后训专用 Key（2027-01-02 巡检发现）
+
+> **官方开发者服务新增第三类**：官方国际站 [概述](https://www.agnes-ai.com/zh-Hans/docs/overview) 与国内站 [概述](https://www.agnes-ai.cn/zh-Hans/docs/overview) 「核心能力」卡片由「模型 API + Agnes Harness API」扩展为 **「模型 API / Agnes Harness API / 模型后训服务」**；Base URL 段落同步写明「AGH 和后训服务使用独立凭据及连接方式」。国内站已上线 [模型后训服务](https://www.agnes-ai.cn/zh-Hans/docs/post-training) / [后训服务快速接入](https://www.agnes-ai.cn/zh-Hans/docs/post-training-quickstart) / [模型后训使用指南](https://www.agnes-ai.cn/zh-Hans/docs/post-training-workflow) / [后训计费与常见问题](https://www.agnes-ai.cn/zh-Hans/docs/post-training-billing) 四个文档页；国际站仅上线 [模型后训服务](https://www.agnes-ai.com/zh-Hans/docs/post-training) 概述页，注明国际站开放范围与计费以 Platform 控制台为准、官方接入文档指向中国站（其余三页跳转 overview）。页面 `dateModified` 为 2026-12-31T05:53:50–51Z（北京时间 13:53），属 2026-12-31 晚间巡检漏检的官方服务页，按 2026-12-12 补录 AGH 的同等惯例本次补录。
+>
+> - **三类凭据不可混用**：模型 API（模型 API Key `sk-`）→ AGH 云端连接（`agh_sk_`）→ **模型后训服务（后训服务专用 Key）**；模型 API Key 与 AGH API Key **均不能**替代后训服务专用 Key；国际站 Platform 开发者服务中未显示后训服务时**勿将国内站 Key 用于国际站服务**
+> - **使用方式**：国内站 Platform 控制台「开发者服务 → 后训服务」开通并获取后训 Key → 安装 Agnes Harness（`https://github.com/AgnesAI-Labs/agnes-harness`）与官方后训插件 `https://github.com/AgnesAI-Labs/agh-app-posttrain.git`（要求 AGH Extension API `^5.31.0`，官方推荐 `5.32.0`）→ 启用插件并在侧栏「后训练工作台」粘贴后训 Key 登录、选择项目；**不是模型 API 的 REST 调用**
+> - **核心能力**：模型训练、模型资产管理、模型部署、模型评测、实验对比、Agent 协助；训练数据支持 UTF-8 编码 JSON 数组 / JSONL（非空且 ≤ 4 MiB），评测题集须用独立样本（Alpaca 训练样本 `instruction` / `output` 必填、`input` 可选；评测样本 `caseId` / `prompt` / `answer` 必填且 `caseId` 唯一）
+> - **计费与停机**：由 Platform 按实际 GPU / CPU / 存储用量与账单规则管理，价格、余额门槛与结算周期以控制台为准；关闭工作台 / 停止 Agent 提醒 / 退出客户端**不会**终止云端训练、评测或推理服务，须在工作台申请停止、处理审批并核对资源最终释放状态；任务提交超时或断连时先按账号 / 项目 / 任务 ID 核对原提交记录，避免重复提交造成重复使用资源
+> - **其余不变**：模型集合、USD / ¥ 价格、RPM、Agent Plan / Token Plan、折扣、积分包、6,600 Credits = $1、3.0-pro 闲时七折（至 2027-01-31）、2.5-flash 下线、Video 3.0 Preview 仅 1080P、AGH 计费与实名认证均无变化
+>
+> 注：来源页与核对日期：国际站 overview / post-training + 国内站 overview / post-training / post-training-quickstart / post-training-workflow / post-training-billing，2027-01-02。三文件已更新并递增版本至 v1.3.22。
 
 ### 🆕 Agnes 3.1 Flash / 3.1 Pro 灰度上线 + agnes-3.0-pro 闲时七折延长至 2027-01-31（2026-12-31 巡检发现）
 
@@ -981,6 +993,15 @@ curl https://apihub.agnes-ai.com/v1/chat/completions \
 - 连接发现：`POST https://platform-backend.agnes-ai.com/api/agh/connection`，Bearer AGH Key、body `{}`；返回 `data.sandbox_url` / `data.traffic_token`，沙箱请求注入 `e2b-traffic-access-token`
 - 注意：关闭本地客户端不等于关闭云端沙箱；重开后需重新发现连接；仅兼容聊天接口的文本模型可用，图片 / 视频生成走普通模型 API；凭据与流量令牌由服务端保管，不放 URL / 浏览器
 - 官方文档：https://www.agnes-ai.com/zh-Hans/docs/agh-overview 、https://www.agnes-ai.com/zh-Hans/docs/agh 、https://www.agnes-ai.com/zh-Hans/docs/agh-api 、https://www.agnes-ai.com/zh-Hans/docs/agh-billing
+
+### 模型后训服务（Post-training · 非模型接口 · 2026-12-31 官方文档上线）
+
+- 定位：Platform 提供的云端模型后训练服务（微调、评测、部署），通过 AGH 后训练工作台插件操作，**不是** `/v1/chat/completions` 系列 REST 接口
+- 凭据：**后训服务专用 Key**，与模型 API Key、AGH API Key `agh_sk_` 三者独立、不可混用；中国站控制台 https://platform.agnes-ai.cn → 开发者服务 → 后训服务 开通；国际站开放范围与计费以 Platform 控制台为准，未显示后训服务时勿用中国站 Key
+- 接入：安装 AGH（`https://github.com/AgnesAI-Labs/agnes-harness`）+ 官方后训插件 `https://github.com/AgnesAI-Labs/agh-app-posttrain.git`（AGH Extension API `^5.31.0`，推荐 `5.32.0`）→ 插件管理启用 → 侧栏「后训练工作台」粘贴后训 Key 登录并选择项目；插件登录凭据保存在服务运行内存中，退出 / 重启需重新登录
+- 数据与流程：训练数据为 UTF-8 JSON 数组 / JSONL（非空、≤ 4 MiB），评测题集用独立样本；流程为 数据 → 配方 → 审批 → 模型版本 → 部署试聊 → 独立评测与实验对比 → 释放资源
+- 计费与排错：按 GPU / CPU / 存储实际用量由 Platform 计费；关闭本地客户端不等于结束云端任务，须在工作台申请停止并核对最终释放状态；任务提交超时或断连时先按账号 / 项目 / 任务 ID 核对原提交记录，不要盲目重提
+- 官方文档：https://www.agnes-ai.cn/zh-Hans/docs/post-training 、https://www.agnes-ai.cn/zh-Hans/docs/post-training-quickstart 、https://www.agnes-ai.cn/zh-Hans/docs/post-training-workflow 、https://www.agnes-ai.cn/zh-Hans/docs/post-training-billing 、https://www.agnes-ai.com/zh-Hans/docs/post-training
 
 ### agnes-2.0-flash
 - 端点：`POST /v1/chat/completions`
